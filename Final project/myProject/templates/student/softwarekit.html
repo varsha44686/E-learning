@@ -1,0 +1,48 @@
+{% extends 'student_base.html' %}
+{% load static %}
+{% block content %}
+{% if not request.session.email %}
+<script>
+    alert("You have to login first!");location.href="/login/"
+</script>
+{% endif %}
+<div class="row heading my-3">
+    <div class="text-center fs-3">Software- <b class="text-mycolor1">Kit</b>
+        <i class="fa-regular fa-note-sticky lic"></i>
+    </b>
+    <hr class="w-25 mx-auto">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+</div>
+</div>
+<!--Heading end-->
+<div class="row">
+    <div class="col-sm-8 shadow-lg p-2 mx-auto">
+        <div class="row">
+          {% for r in sdata %}
+            <!--Start notes card-->
+            <div class="col-md-12">              
+<div class="card mb-3 border-0 shadow-lg my-2">
+  <div class="row g-0">
+    <div class="col-md-4">
+    <img src="/{{r.thumbnail}}" class="img-fluid p-4"/>
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{r.title}}</h5>
+        <p class="card-text">{{r.software_info}}</p>
+        <p class="card-text "><small class="text-body-secondary ">
+          <b class="text-mycolor1"><i class="fa-solid fa-calendar"></i> Posted Date :</b> {{r.posted_date}}
+        </small>
+      <span class="btn bg-mycolor1 float-end text-light"><a href="{{r.download_link}}" class="text-light" style="text-decoration: none !important;"><i class="fa-solid fa-download"></i> Download </a></span>
+      </p>
+      </div>
+    </div>
+  </div>
+</div>
+            </div>
+            <!--End notes card-->
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

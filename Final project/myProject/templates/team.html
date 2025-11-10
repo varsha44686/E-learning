@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!--Team section start-->
+
+        <div class="row team py-2">
+          <p class="text-center fs-3">Our <b class="text-mycolor1">Team</b></p>
+          <div class="col-sm-10 mx-auto">
+            <div class="row py-2">
+         <!--Team first start-->
+        <div class="col-sm-4">
+          <div class="card mx-auto">
+  <img src="{% static 'images/varsha.jpg' %}" class="card-img-top imp-fluid img-team" alt="...">
+  <div class="card-body">
+    <h5 class="card-title text-center">Varsha Gautam</h5>
+    <p class="card-text text-center">Python Developer</p>
+    <p>
+      <i class="fa-brands fa-square-facebook ic"></i>
+                  <i class="fa-brands fa-square-twitter ic"></i>
+                  <i class="fa-brands fa-square-youtube ic"></i>
+                  <a href="https://www.linkedin.com/in/varsha-gautam-61bb342a4/"><i class="fa-brands fa-linkedin ic"></i></a>
+                  <a href="https://www.instagram.com/varshagautam572/"><i class="fa-brands fa-instagram ic"></i></a>
+    </p>
+  </div>
+</div>
+        </div>
+        <!--Team first end-->
+         
+         
+      </div>
+          </div>
+        </div>
+        <!--Team section end-->
+
+{% endblock %}

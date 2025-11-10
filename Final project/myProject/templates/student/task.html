@@ -1,0 +1,46 @@
+{% extends 'student_base.html' %}
+{% load static %}
+{% block content %}
+{% if not request.session.email %}
+<script>
+    alert("You have to login first!");location.href="/login/"
+</script>
+{% endif %}
+<div class="row heading my-3">
+    <div class="text-center fs-3">My <b class="text-mycolor1"> Task
+        <i class="fa-solid fa-user"></i>
+    </b>
+    <hr class="w-50 mx-auto">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Modi dolore facere qui, culpa est nesciunt. 
+</div>
+</div>
+<!--heading end-->
+<div class="row">
+    <div class="col-sm-8 mx-auto">
+        <form method="post" action="/student/tsubmitted/" enctype="multipart/form-data">
+           {% csrf_token %}
+            <table class="table table-striped">
+            <tr>
+            <th>Title/Description</th>
+            <th>Download Task</th>
+            <th>Upload Task</th>
+            <th>Submit</th>
+            </tr>
+            {% for r in data %}
+            <tr>
+                <td>
+                    <b>{{r.title}}</b>
+                    <p>{{r.task_info}}</p>
+                </td>
+                <td><a href="/{{r.taskfile}}" class=" btn btn-danger"><i class="fa-solid f-download bg-danger"></i> Download</a></td>
+                <td><input type="file" name="fu"/></td>
+                <input type="hidden" value="{{r.title}}" name="title"/>
+                <input type="hidden" value="{{r.id}}" name="tid"/>
+                <td><input type="submit" class=" btn btn-danger" value="Upload"/></td>
+            </tr>
+            {% endfor %}
+        </table>
+        </form>
+    </div>
+</div>
+{% endblock %}
